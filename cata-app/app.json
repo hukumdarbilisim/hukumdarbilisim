@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Cata Aydınlatma",
+    "name": "Cata Katalog",
     "slug": "cata-katalog",
     "scheme": "cata",
     "version": "1.0.0",
@@ -18,16 +18,18 @@
             "minSdkVersion": 24
           },
           "ios": {
-            "deploymentTarget": "16.0"
+            "deploymentTarget": "16.4"
           }
         }
-      ]
+      ],
+      "./plugins/withReleaseSigning"
     ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "tr.com.sitedurum.catakatalog",
       "buildNumber": "1",
       "infoPlist": {
+        "CFBundleDisplayName": "Cata Katalog",
         "ITSAppUsesNonExemptEncryption": false
       }
     },
