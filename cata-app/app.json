@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Cata Aydınlatma",
+    "slug": "cata-katalog",
+    "scheme": "cata",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-router"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "tr.com.sitedurum.catakatalog",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Barkod ve CT ürün kodunu okumak için kamera kullanılır.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "tr.com.sitedurum.catakatalog",
+      "adaptiveIcon": {
+        "backgroundColor": "#1A171C",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    }
+  }
+}
