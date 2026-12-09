@@ -1,0 +1,64 @@
+{
+  "expo": {
+    "name": "Cata Katalog",
+    "slug": "cata-katalog",
+    "scheme": "cata",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 37,
+            "targetSdkVersion": 36,
+            "minSdkVersion": 24
+          },
+          "ios": {
+            "deploymentTarget": "16.4"
+          }
+        }
+      ],
+      "./plugins/withReleaseSigning"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "tr.com.sitedurum.catakatalog",
+      "buildNumber": "1",
+      "infoPlist": {
+        "CFBundleDisplayName": "Cata Katalog",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "tr.com.sitedurum.catakatalog",
+      "versionCode": 1,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "com.google.android.gms.permission.AD_ID"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#1A171C",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "extra": {
+      "privacyPolicyUrl": "https://sitedurum.com.tr/cata/legal/privacy.html",
+      "termsUrl": "https://sitedurum.com.tr/cata/legal/terms.html",
+      "supportUrl": "https://sitedurum.com.tr/cata/legal/support.html",
+      "accountDeletionUrl": "https://sitedurum.com.tr/cata/legal/delete-account.html"
+    }
+  }
+}

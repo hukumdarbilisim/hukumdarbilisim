@@ -1,0 +1,25 @@
+import { router } from "expo-router";
+import { StyleSheet, Text, View } from "react-native";
+import { useStore } from "../../src/store";
+import { BrandHeader, Button, colors } from "../../src/ui";
+
+export default function MoreScreen() {
+  const { dealer } = useStore();
+  return (
+    <View style={styles.screen}>
+      <BrandHeader title="Hesap" sub={dealer ? dealer.email : "Giriş yapmadan kullanılabilir"} />
+      <View style={styles.body}>
+        <Text style={styles.lead}>{dealer ? `${dealer.name}, %${dealer.discount_rate} iskonto uygulandı.` : "Misafir modunda katalog, arama ve barkod açıktır. Bayi girişi isteğe bağlıdır."}</Text>
+        <Button label={dealer ? "Hesabı yönet" : "Bayi girişi"} onPress={() => router.push("/account")} />
+        <Button label="Aydınlatma hesaplayıcı" tone="light" onPress={() => router.push("/calc")} />
+        <Button label="PDF katalog" tone="light" onPress={() => router.push("/catalog")} />
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.paper },
+  body: { padding: 16, gap: 12 },
+  lead: { color: colors.ink, lineHeight: 20 },
+});
