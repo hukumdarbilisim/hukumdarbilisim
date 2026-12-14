@@ -27,7 +27,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "tr.com.sitedurum.catakatalog",
-      "buildNumber": "1",
+      "buildNumber": "2",
       "infoPlist": {
         "CFBundleDisplayName": "Cata Katalog",
         "ITSAppUsesNonExemptEncryption": false

@@ -52,6 +52,7 @@ export default function QuoteScreen() {
         <TextInput value={customer} onChangeText={setCustomer} placeholder="Müşteri ünvanı" placeholderTextColor={colors.mute} style={styles.input} />
         <TextInput value={phone} onChangeText={setPhone} placeholder="Telefon" placeholderTextColor={colors.mute} style={styles.input} />
         <TextInput value={note} onChangeText={setNote} placeholder="Not" placeholderTextColor={colors.mute} style={styles.input} />
+        <Text style={styles.empty}>Kaydetmek ödeme almaz. Bu bir fiyat talebidir.</Text>
         <Button label="Teklifi kaydet" tone="gold" onPress={save} />
         {message ? <Text>{message}</Text> : null}
       </ScrollView>

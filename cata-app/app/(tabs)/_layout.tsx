@@ -20,7 +20,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="scan"
         options={{
-          title: "Barkod Okut",
+          title: "Kod Sorgula",
           tabBarLabelStyle: { color: "#E53935", fontSize: 11, fontWeight: "800" },
           tabBarIcon: () => (
             <View style={{ width: 58, height: 58, borderRadius: 29, backgroundColor: "#E53935", marginBottom: 24, alignItems: "center", justifyContent: "center", borderWidth: 4, borderColor: "#fff" }}>

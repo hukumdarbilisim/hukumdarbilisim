@@ -34,7 +34,7 @@ export default function ScanScreen() {
       <View style={styles.body}>
         <TextInput value={code} onChangeText={setCode} autoCapitalize="characters" style={styles.input} placeholder="CT- kodu veya barkod" placeholderTextColor={colors.mute} />
         <Button label="Sorgula" onPress={lookup} />
-        <Text style={styles.note}>Kamerayla okutma, cihaz derlemesinde bu alanın üstüne gelir. Web önizlemede kod elle girilir.</Text>
+        <Text style={styles.note}>Ürün kodunu veya barkod numarasını yazın. Bu sürümde kamera yoktur.</Text>
         {error ? <Text style={styles.err}>{error}</Text> : null}
         {product ? (
           <View style={styles.card}>

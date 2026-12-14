@@ -20,7 +20,7 @@ export default function CatalogScreen() {
 
   return (
     <View style={styles.screen}>
-      <BrandHeader title="Katalog" sub="Çevrimdışı kullanım için PDF" />
+      <BrandHeader title="Katalog" sub="PDF tarayıcıda açılır" />
       <View style={styles.body}>
         <Button label="Geri" tone="light" onPress={() => router.back()} />
         {error ? <Text style={styles.err}>{error}</Text> : null}

@@ -30,7 +30,6 @@ export default function HomeScreen() {
   const [data, setData] = useState<Bootstrap | null>(null);
   const [spotlight, setSpotlight] = useState<Product[]>([]);
   const [query, setQuery] = useState("");
-  const [customerMode, setCustomerMode] = useState(true);
   const [category, setCategory] = useState("Tümü");
   const [error, setError] = useState("");
 
@@ -39,7 +38,7 @@ export default function HomeScreen() {
     Promise.all(HOME_CODES.map((code) => api.scan(code).then((r) => r.product).catch(() => null))).then((rows) => setSpotlight(rows.filter((p): p is Product => !!p)));
   }, []);
 
-  const discount = customerMode ? (dealer?.discount_rate || 35) : 0;
+  const discount = dealer?.discount_rate ?? 0;
   const products = spotlight;
 
   const chips = ["Tümü", "LED Panel", "LED Ampul", "Sokak & Solar", "Şerit LED"];
@@ -57,17 +56,6 @@ export default function HomeScreen() {
             <Image source={{ uri: LOGO_URL }} style={styles.logo} resizeMode="contain" />
             <View style={styles.bayi}><Text style={styles.bayiText}>BAYİ</Text></View>
             <View style={{ flex: 1 }} />
-            <Pressable style={styles.mode} onPress={() => setCustomerMode((v) => !v)}>
-              <Ionicons name="eye-outline" size={14} color="#fff" />
-              <Text style={styles.modeText}>Müşteri Modu</Text>
-              <View style={[styles.switch, customerMode && styles.switchOn]}>
-                <View style={[styles.knob, customerMode && styles.knobOn]} />
-              </View>
-            </Pressable>
-            <Pressable style={styles.bell} onPress={() => router.push("/account")}>
-              <Ionicons name="notifications-outline" size={20} color={colors.ink} />
-              <View style={styles.badge}><Text style={styles.badgeText}>{data?.notifications?.length || 1}</Text></View>
-            </Pressable>
           </View>
           <View style={styles.search}>
             <Ionicons name="search" size={18} color="#9A938C" />
@@ -91,8 +79,8 @@ export default function HomeScreen() {
           <View style={styles.notice}>
             <View style={styles.noticeIcon}><Ionicons name="notifications" size={16} color="#E0A100" /></View>
             <View style={{ flex: 1 }}>
-              <Text style={styles.noticeTitle}>{notice?.title || "2026 Yeni Katalog & Fiyatlar Güncellendi"}</Text>
-              <Text style={styles.noticeBody}>{notice?.body || "42 yeni ürün eklendi · Anlık stok bağlantısı aktif"}</Text>
+              <Text style={styles.noticeTitle}>{notice?.title || "2026 katalog"}</Text>
+              <Text style={styles.noticeBody}>{notice?.body || "Fiyat ve stok, ürün koduyla katalogdan gelir."}</Text>
             </View>
             <View style={styles.fresh}><Text style={styles.freshText}>Güncel</Text></View>
           </View>
@@ -103,25 +91,21 @@ export default function HomeScreen() {
             <View style={{ flex: 1 }}>
               <Text style={styles.kicker}>GÜNCEL KATALOG · 2026</Text>
               <Text style={styles.heroTitle}>{data?.active_catalog?.title || "CATA 2026 Ürün Kataloğu"}</Text>
-              <Text style={styles.heroMeta}>{data?.active_catalog?.page_count || 40} Sayfa  ·  ✓ Çevrimdışı Hazır</Text>
+              <Text style={styles.heroMeta}>{data?.active_catalog?.page_count ? `${data.active_catalog.page_count} sayfa` : "PDF katalog"}</Text>
               <View style={styles.heroActions}>
                 <Pressable style={styles.gold} onPress={() => router.push("/catalog")}>
                   <Ionicons name="document-text-outline" size={16} color={colors.ink} />
-                  <Text style={styles.goldText}>PDF Kataloğu Aç</Text>
-                </Pressable>
-                <Pressable style={styles.share} onPress={() => router.push("/catalog")}>
-                  <Ionicons name="share-outline" size={16} color="#fff" />
-                  <Text style={styles.shareText}>Paylaş</Text>
+                  <Text style={styles.goldText}>PDF kataloğu aç</Text>
                 </Pressable>
               </View>
             </View>
           </View>
 
           <View style={styles.actions}>
-            <Action icon="barcode-outline" tint="#FDECEC" color="#E53935" title="Barkod / OCR" sub="Fiyat & Stok" onPress={() => router.push("/scan")} />
-            <Action icon="document-text-outline" tint="#FFF6DE" color="#E0A100" title="Teklif Hazırla" sub="PDF & WP" onPress={() => router.push("/quote")} />
-            <Action icon="bulb-outline" tint="#EAF2FF" color="#3B82F6" title="Işık Hesapla" sub="m² / Lümen" onPress={() => router.push("/calc")} />
-            <Action icon="cube-outline" tint="#E9F9EF" color="#16A34A" title="Stok Takibi" sub="Gelince Bildir" onPress={() => router.push({ pathname: "/search", params: { category: "" } })} />
+            <Action icon="barcode-outline" tint="#FDECEC" color="#E53935" title="Kod sorgula" sub="Fiyat ve stok" onPress={() => router.push("/scan")} />
+            <Action icon="document-text-outline" tint="#FFF6DE" color="#E0A100" title="Teklif" sub="Ödeme yok" onPress={() => router.push("/quote")} />
+            <Action icon="bulb-outline" tint="#EAF2FF" color="#3B82F6" title="Işık hesapla" sub="m² / lümen" onPress={() => router.push("/calc")} />
+            <Action icon="cube-outline" tint="#E9F9EF" color="#16A34A" title="Stok" sub="Katalogda bak" onPress={() => router.push({ pathname: "/search", params: { category: "" } })} />
           </View>
 
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
@@ -134,11 +118,11 @@ export default function HomeScreen() {
 
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Yeni & Son Okutulan Ürünler</Text>
-            <Text style={styles.sectionSide}>Bayi Net (%{discount || 35} isk.)</Text>
+            <Text style={styles.sectionSide}>{discount > 0 ? `Bayi net (%${discount})` : "Liste fiyatı"}</Text>
           </View>
 
           {products.map((p) => {
-            const net = netPrice(p.list_price, discount || 35);
+            const net = discount > 0 ? netPrice(p.list_price, discount) : p.list_price;
             const low = p.stock <= 20;
             return (
               <Pressable key={p.code} style={styles.card} onPress={() => router.push({ pathname: "/product", params: { code: p.code } })}>
@@ -162,7 +146,7 @@ export default function HomeScreen() {
                   <Text style={styles.spec}>{specs(p)}</Text>
                   <View style={styles.priceRow}>
                     <Text style={styles.net}>{lira(net)}</Text>
-                    <Text style={styles.list}>{lira(p.list_price)}</Text>
+                    {discount > 0 ? <Text style={styles.list}>{lira(p.list_price)}</Text> : null}
                     <View style={{ flex: 1 }} />
                     <Pressable style={styles.add} onPress={() => addLine(p)}>
                       <Ionicons name="chatbubble-ellipses-outline" size={14} color="#16A34A" />
