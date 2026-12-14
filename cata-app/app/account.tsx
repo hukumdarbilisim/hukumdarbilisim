@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { Linking, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Alert, Linking, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { api } from "../src/api";
 import { useStore } from "../src/store";
 import { BrandHeader, Button, colors } from "../src/ui";
@@ -28,16 +28,29 @@ export default function AccountScreen() {
     }
   }
 
-  async function remove() {
+  function remove() {
     if (!token) return;
-    setMessage("");
-    try {
-      const res = await api.deleteAccount(token);
-      await clearSession();
-      setMessage(res.message);
-    } catch (e) {
-      setMessage(e instanceof Error ? e.message : "Silinemedi");
-    }
+    Alert.alert(
+      "Hesabı kalıcı olarak sil",
+      "Bayi kaydı ve bu hesaba bağlı teklifler silinir. Bu işlem geri alınmaz.",
+      [
+        { text: "Vazgeç", style: "cancel" },
+        {
+          text: "Hesabı sil",
+          style: "destructive",
+          onPress: async () => {
+            setMessage("");
+            try {
+              const res = await api.deleteAccount(token);
+              await clearSession();
+              setMessage(res.message);
+            } catch (e) {
+              setMessage(e instanceof Error ? e.message : "Silinemedi");
+            }
+          },
+        },
+      ],
+    );
   }
 
   return (
@@ -51,9 +64,9 @@ export default function AccountScreen() {
             <Text>{dealer.company}</Text>
             <Text>{dealer.email}</Text>
             <Text>İskonto %{dealer.discount_rate}</Text>
+            <Button label="Hesabı kalıcı olarak sil" tone="gold" onPress={remove} />
+            <Text style={styles.note}>Silme uygulama içinde biter. E-posta, telefon veya yeni bir kayıt istenmez. Bayi kaydı ve teklifler kalıcı olarak kalkar.</Text>
             <Button label="Çıkış yap" tone="light" onPress={() => clearSession()} />
-            <Button label="Hesabı sil" tone="gold" onPress={remove} />
-            <Text style={styles.note}>Hesabı silmek bayi kaydını ve tekliflerini kalıcı olarak kaldırır.</Text>
           </View>
         ) : (
           <View style={styles.card}>
@@ -74,9 +87,9 @@ export default function AccountScreen() {
           </View>
         )}
         {message ? <Text>{message}</Text> : null}
+        {!dealer ? <Text style={styles.note}>Kayıtlı bayi hesabı, girişten sonra bu ekrandan kalıcı olarak silinir.</Text> : null}
         <Button label="Gizlilik politikası" tone="light" onPress={() => Linking.openURL("https://sitedurum.com.tr/cata/legal/privacy.html")} />
         <Button label="Destek" tone="light" onPress={() => Linking.openURL("https://sitedurum.com.tr/cata/legal/support.html")} />
-        <Button label="Hesap silme sayfası" tone="light" onPress={() => Linking.openURL("https://sitedurum.com.tr/cata/legal/delete-account.html")} />
       </ScrollView>
     </View>
   );
