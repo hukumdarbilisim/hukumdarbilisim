@@ -6,7 +6,7 @@ import { useStore } from "../../src/store";
 import { BrandHeader, Button, colors } from "../../src/ui";
 
 export default function ScanScreen() {
-  const { dealer, addLine } = useStore();
+  const { dealer, addLine, remember } = useStore();
   const [code, setCode] = useState("CT-4229");
   const [product, setProduct] = useState<Product | null>(null);
   const [alts, setAlts] = useState<Product[]>([]);
@@ -19,6 +19,7 @@ export default function ScanScreen() {
       const res = await api.scan(code.trim());
       setProduct(res.product);
       setAlts(res.alternatives);
+      remember(res.product.code);
     } catch (e) {
       setProduct(null);
       setAlts([]);
@@ -48,7 +49,7 @@ export default function ScanScreen() {
             </View>
             {alts.length ? <Text style={styles.altTitle}>Muadil ürünler</Text> : null}
             {alts.map((a) => (
-              <Text key={a.code} style={styles.alt}>{a.code} · {a.name} · stok {a.stock}</Text>
+              <Text key={a.code} style={styles.alt} onPress={() => router.push({ pathname: "/product", params: { code: a.code } })}>{a.code} · {a.name} · stok {a.stock}</Text>
             ))}
           </View>
         ) : null}

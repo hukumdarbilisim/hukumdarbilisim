@@ -11,6 +11,7 @@ export default function RootLayout() {
         <Stack.Screen name="catalog" />
         <Stack.Screen name="calc" />
         <Stack.Screen name="account" />
+        <Stack.Screen name="compare" />
       </Stack>
     </StoreProvider>
   );

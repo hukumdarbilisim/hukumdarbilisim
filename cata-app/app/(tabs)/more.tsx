@@ -9,10 +9,11 @@ export default function MoreScreen() {
     <View style={styles.screen}>
       <BrandHeader title="Hesap" sub={dealer ? dealer.email : "Giriş yapmadan kullanılabilir"} />
       <View style={styles.body}>
-        <Text style={styles.lead}>{dealer ? `${dealer.name}, %${dealer.discount_rate} iskonto uygulandı.` : "Misafir modunda katalog, arama ve barkod açıktır. Bayi girişi isteğe bağlıdır."}</Text>
+        <Text style={styles.lead}>{dealer ? `${dealer.name}, %${dealer.discount_rate} iskonto uygulandı.` : "Misafir olarak katalog, kod sorgusu, karşılaştırma ve ışık hesabı açıktır. Bayi girişi isteğe bağlıdır."}</Text>
         <Button label={dealer ? "Hesabı yönet" : "Bayi girişi"} onPress={() => router.push("/account")} />
         <Text style={styles.lead}>{dealer ? "Hesabı yönet ekranında Hesabı kalıcı olarak sil, bayi kaydını ve teklifleri hemen siler." : "Bayi hesabı açılırsa, girişten sonra aynı ekrandan kalıcı olarak silinir. Web formu veya e-posta gerekmez."}</Text>
         <Button label="Aydınlatma hesaplayıcı" tone="light" onPress={() => router.push("/calc")} />
+        <Button label="Ürün karşılaştır" tone="light" onPress={() => router.push("/compare")} />
         <Button label="PDF katalog" tone="light" onPress={() => router.push("/catalog")} />
       </View>
     </View>

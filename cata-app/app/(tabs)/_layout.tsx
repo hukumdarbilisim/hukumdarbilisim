@@ -16,7 +16,7 @@ export default function TabLayout() {
       }}
     >
       <Tabs.Screen name="index" options={{ title: "Ana Sayfa", tabBarIcon: ({ color }) => <Ionicons name="home" size={22} color={String(color)} /> }} />
-      <Tabs.Screen name="search" options={{ title: "Kataloglar", tabBarIcon: ({ color }) => <Ionicons name="albums-outline" size={22} color={String(color)} /> }} />
+      <Tabs.Screen name="search" options={{ title: "Katalog", tabBarIcon: ({ color }) => <Ionicons name="albums-outline" size={22} color={String(color)} /> }} />
       <Tabs.Screen
         name="scan"
         options={{

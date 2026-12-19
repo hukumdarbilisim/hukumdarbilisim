@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { Linking, StyleSheet, Text, View } from "react-native";
+import { Platform, StyleSheet, Text, View } from "react-native";
+import { WebView } from "react-native-webview";
 import { api, Catalog } from "../src/api";
 import { BrandHeader, Button, colors } from "../src/ui";
 
@@ -9,38 +10,33 @@ export default function CatalogScreen() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    api.bootstrap().then((d) => setCatalog(d.active_catalog)).catch((e: Error) => setError(e.message));
+    api.bootstrap().then((d) => {
+      setCatalog(d.active_catalog);
+      if (d.active_catalog) api.catalogHit(d.active_catalog.id).catch(() => undefined);
+    }).catch((e: Error) => setError(e.message));
   }, []);
-
-  async function openPdf() {
-    if (!catalog) return;
-    await api.catalogHit(catalog.id).catch(() => undefined);
-    await Linking.openURL(catalog.pdf_url);
-  }
 
   return (
     <View style={styles.screen}>
-      <BrandHeader title="Katalog" sub="PDF tarayıcıda açılır" />
-      <View style={styles.body}>
+      <BrandHeader title="PDF katalog" sub={catalog ? `${catalog.page_count} sayfa · uygulama içinde` : "Yükleniyor"} />
+      <View style={styles.bar}>
         <Button label="Geri" tone="light" onPress={() => router.back()} />
-        {error ? <Text style={styles.err}>{error}</Text> : null}
-        {catalog ? (
-          <View style={styles.card}>
-            <Text style={styles.title}>{catalog.title}</Text>
-            <Text>{catalog.version}</Text>
-            <Text>{catalog.page_count} sayfa · {catalog.file_size_mb} MB · {catalog.downloads} indirme</Text>
-            <Button label="PDF kataloğu aç" tone="gold" onPress={openPdf} />
-          </View>
-        ) : null}
       </View>
+      {error ? <Text style={styles.err}>{error}</Text> : null}
+      {catalog ? (
+        Platform.OS === "web" ? (
+          <iframe title={catalog.title} src={catalog.pdf_url} style={{ flex: 1, borderWidth: 0, width: "100%", height: "100%" }} />
+        ) : (
+          <WebView source={{ uri: catalog.pdf_url }} style={styles.web} startInLoadingState />
+        )
+      ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.paper },
-  body: { padding: 16, gap: 12 },
-  card: { backgroundColor: "#fff", borderRadius: 16, padding: 16, gap: 8, borderWidth: 1, borderColor: colors.line },
-  title: { fontSize: 20, fontWeight: "800", color: colors.ink },
-  err: { color: colors.red },
+  bar: { paddingHorizontal: 16, paddingVertical: 8 },
+  web: { flex: 1, backgroundColor: "#fff" },
+  err: { color: colors.red, paddingHorizontal: 16 },
 });
